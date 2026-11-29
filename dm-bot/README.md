@@ -15,6 +15,10 @@ Not in this first version: the "one reminder if they don't open it" (needs a sma
 - `keywords.json` : keywords, messages, links
 - `package.json`
 
+## Meta's newer "Unified login" setup (29 Nov 2026)
+New Meta apps can't use "API setup with Instagram login" any more. They use Unified login: a business portfolio, a configuration with the Instagram account, and a system-user token that never expires. The bot defaults to graph.facebook.com for this.
+Vercel settings: IG_USER_ID = Instagram account ID, IG_TOKEN = system-user token, APP_SECRET = the app's App secret (App settings > Basic), VERIFY_TOKEN = any word. Optional: SEND_FROM_ID = Facebook Page ID if sends fail with the Instagram ID; GRAPH_BASE = https://graph.instagram.com/v21.0 for old Instagram-login apps.
+
 ## What kat sets up (about 1 hour, steps to be written as a bestie guide once kat says go)
 1. Meta for Developers: create an app, add "Instagram API with Instagram login", connect @katfiguresitout, get the access token.
 2. Vercel (free): import this folder from GitHub, add 4 settings: IG_USER_ID, IG_TOKEN, APP_SECRET, VERIFY_TOKEN.

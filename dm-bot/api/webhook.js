@@ -4,8 +4,14 @@
 const crypto = require("crypto");
 const KEYWORDS = require("../keywords.json");
 
-const API = "https://graph.instagram.com/v21.0";
+// Newer Meta apps use "Unified login" (Facebook Login for Business + a system-user token),
+// which talks to graph.facebook.com. Older Instagram-login apps can set GRAPH_BASE to
+// https://graph.instagram.com/v21.0 instead.
+const API = process.env.GRAPH_BASE || "https://graph.facebook.com/v21.0";
 const { IG_USER_ID, IG_TOKEN, APP_SECRET, VERIFY_TOKEN } = process.env;
+// Who sends the DMs: the Instagram account ID by default. If Meta answers sends with an
+// error, set SEND_FROM_ID to the connected Facebook Page ID.
+const SEND_FROM_ID = process.env.SEND_FROM_ID || IG_USER_ID;
 
 function readRaw(req) {
   return new Promise((resolve, reject) => {
@@ -29,7 +35,7 @@ function findKeyword(text) {
 }
 
 async function send(recipient, message) {
-  const res = await fetch(`${API}/${IG_USER_ID}/messages`, {
+  const res = await fetch(`${API}/${SEND_FROM_ID}/messages`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${IG_TOKEN}` },
     body: JSON.stringify({ recipient, message }),
