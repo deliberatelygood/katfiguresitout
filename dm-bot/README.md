@@ -10,6 +10,10 @@ Keywords, messages and links live in `keywords.json` (one place to add a new key
 
 Not in this first version: the "one reminder if they don't open it" (needs a small database + a daily timer). Can be added later.
 
+## Two flows
+- Default: the first DM has the link right away (`direct` text in keywords.json). Works now, next to ManyChat.
+- `FLOW=button` (Vercel setting): DM with a button, then a follow check, then the link. On 29 Nov the button taps never reached the bot (unknown why, maybe app still in development). Try again after Meta's review.
+
 ## Files
 - `api/webhook.js` : the bot (one Vercel function, no extra packages)
 - `keywords.json` : keywords, messages, links

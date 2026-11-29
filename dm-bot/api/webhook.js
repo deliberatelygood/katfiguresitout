@@ -67,7 +67,13 @@ async function onComment(value) {
   const key = findKeyword(value.text);
   if (!key) return;
   const k = KEYWORDS[key];
-  await send({ comment_id: value.id }, buttonMessage(k.opener, k.button, `LINK:${key}`));
+  if (process.env.FLOW === "button") {
+    // Button + follow check. Needs the button taps (postbacks) to reach the bot.
+    await send({ comment_id: value.id }, buttonMessage(k.opener, k.button, `LINK:${key}`));
+  } else {
+    // Default: send the link straight away in the first DM.
+    await send({ comment_id: value.id }, { text: k.direct || `${k.linkText}${k.link}` });
+  }
 }
 
 async function onPostback(event) {
