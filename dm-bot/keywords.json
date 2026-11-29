@@ -1,0 +1,14 @@
+{
+  "GUIDE": {
+    "opener": "Hi! Here's the free guide you asked for 💛 Tap the button and I'll send the link.",
+    "button": "Send me the guide",
+    "link": "https://bestiekat.deliberatelygood.com",
+    "linkText": "Here you go! Your free guide: "
+  },
+  "BRAIN": {
+    "opener": "Hi! Here's the brand brain guide 🧠 Tap the button and I'll send the link.",
+    "button": "Send me the guide",
+    "link": "https://bestiekat.deliberatelygood.com/brand-brain.pdf",
+    "linkText": "Here you go! The brand brain guide: "
+  }
+}
